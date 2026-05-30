@@ -1,0 +1,62 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: unified-push-platform
+  redis:
+    host: localhost
+    port: 6379
+    password: 
+    database: 0
+    timeout: 3000ms
+    lettuce:
+      pool:
+        max-active: 20
+        max-idle: 10
+        min-idle: 5
+        max-wait: -1ms
+
+push:
+  queue:
+    vip: queue:vip
+    normal: queue:normal
+    dnd-hold: queue:dnd_hold
+  rate-limit:
+    sms: 100
+    app-push: 500
+    wechat: 200
+  consumer:
+    thread-count: 10
+    poll-timeout: 1000
+  dnd:
+    enabled: true
+    start-hour: 1
+    end-hour: 6
+    release-hour: 8
+    release-minute: 0
+    release-cron: "0 0 8 * * ?"
+    check-cron: "0 */5 * * * ?"
+
+sms:
+  gateway:
+    url: http://sms-gateway.example.com/send
+    app-key: your-app-key
+    app-secret: your-app-secret
+
+app-push:
+  gateway:
+    url: http://app-push.example.com/send
+    app-key: your-app-key
+    app-secret: your-app-secret
+
+wechat:
+  gateway:
+    url: http://wechat-gateway.example.com/send
+    app-id: your-app-id
+    app-secret: your-app-secret
+
+logging:
+  level:
+    com.push: INFO
+    org.springframework.data.redis: DEBUG
